@@ -1,0 +1,1 @@
+[a1b2c3d4] 2026-07-27 10:15:32 | tipo=software | software=Figma | version=última | motivo=diseño de piezas | jefe_aprueba=Jefe de Marketing
