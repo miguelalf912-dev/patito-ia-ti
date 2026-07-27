@@ -40,8 +40,18 @@ class Clasificacion(BaseModel):
     requiere_accion: bool = Field(description="True si el usuario pide registrar/crear un ticket")
 
 
-llm_router = ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0)
+llm_router = ChatGoogleGenerativeAI(model="gemini-flash-latest", temperature=0)
 clasificador = llm_router.with_structured_output(Clasificacion)
+
+
+def _extraer_texto(contenido) -> str:
+    """Normaliza el .content de la respuesta del LLM a texto plano,
+    ya que a veces viene como string y a veces como lista de bloques."""
+    if isinstance(contenido, list):
+        return "".join(
+            bloque.get("text", "") for bloque in contenido if isinstance(bloque, dict)
+        )
+    return contenido
 
 
 def orquestador(pregunta: str, image_path: str = None) -> dict:
@@ -85,7 +95,7 @@ def orquestador(pregunta: str, image_path: str = None) -> dict:
         "una única respuesta clara y coherente para el usuario, sin repetir información:\n\n"
         + "\n\n".join(respuestas_parciales)
     )
-    respuesta_final = llm.invoke(consolidacion_prompt).content
+    respuesta_final = _extraer_texto(llm.invoke(consolidacion_prompt).content)
 
     return {
         "respuesta": respuesta_final,

@@ -4,7 +4,7 @@ equipos usando la capacidad de visión de Gemini."""
 import base64
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-llm_vision = ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0)
+llm_vision = ChatGoogleGenerativeAI(model="gemini-flash-latest", temperature=0)
 
 
 def agente_multimodal_imagen(image_path: str, pregunta: str) -> str:

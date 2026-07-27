@@ -67,7 +67,7 @@ def registrar_ticket(tipo: str, software=None, version=None, motivo=None, jefe_a
 
 
 def build_accion_agent():
-    llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-flash-latest", temperature=0)
     prompt = ChatPromptTemplate.from_messages([
         ("system", "Eres el Agente de Acción de PatitoDesk. Tu única función es registrar tickets "
                    "usando la herramienta registrar_ticket. Nunca inventes datos: si el usuario no "
